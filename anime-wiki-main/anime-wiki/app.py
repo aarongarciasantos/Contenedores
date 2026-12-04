@@ -40,7 +40,7 @@ DAI_GURREN = [
     {"slug": "nia", "nombre": "Nia Teppelin", "anime": "Tengen Toppa Gurren Lagann",
      "descripcion": "Una chica que conoce a Simon y se une al grupo.",
      "habilidades": "Ayudar y apoyar a sus compañeros"},
-    {"slug": "viral", "nombre": "Viral", "anime": "Tengen Toppa Gurren Lagann",
+#    {"slug": "viral", "nombre": "Viral", "anime": "Tengen Toppa Gurren Lagann",
      "descripcion": "Un guerrero que al principio es enemigo del Equipo Gurren.",
      "habilidades": "Lucha y pilotaje de robots"},
     {"slug": "kittan", "nombre": "Kittan Bachika", "anime": "Tengen Toppa Gurren Lagann",
