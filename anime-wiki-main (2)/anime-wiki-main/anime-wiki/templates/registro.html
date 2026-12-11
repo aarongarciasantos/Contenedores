@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<h2>Registro de usuario</h2>
+<p>Crea una cuenta para publicar y comentar en el foro.</p>
+<form method="POST" enctype="multipart/form-data" class="formulario">
+    <div class="campo">
+        <label for="nombre_usuario">Nombre de usuario</label>
+        <input id="nombre_usuario" type="text" name="nombre_usuario" value="{{ nombre_usuario|default('') }}" minlength="3" maxlength="30" required>
+    </div>
+    <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" name="email" value="{{ email|default('') }}" maxlength="120" required>
+    </div>
+    <div class="campo">
+        <label for="foto_perfil">Foto de perfil (opcional)</label>
+        <input id="foto_perfil" type="file" name="foto_perfil" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+        <p class="ayuda">Puedes elegir una imagen PNG, JPG, GIF o WEBP. Si no eliges ninguna, se mostrará la inicial de tu usuario.</p>
+    </div>
+    <div class="campo">
+        <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
+        <input id="contrasena" type="password" name="contrasena" minlength="8" required>
+    </div>
+    <div class="campo">
+        <label for="repetir_contrasena">Repite la contraseña</label>
+        <input id="repetir_contrasena" type="password" name="repetir_contrasena" minlength="8" required>
+    </div>
+    <div class="botones-formulario">
+        <button type="submit" class="boton">Registrarme</button>
+        <a class="boton boton-secundario" href="{{ url_for('login') }}">Volver al inicio de sesión</a>
+    </div>
+</form>
+{% endblock %}

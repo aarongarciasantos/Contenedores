@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block titulo %}{{ publicacion.titulo }}{% endblock %}
+{% block contenido %}
+<article class="publicacion-completa">
+    <span class="etiqueta">{{ publicacion.categoria }}</span>
+    <h2>{{ publicacion.titulo }}</h2>
+    <div class="autor-publicacion">
+        {% if publicacion.autor_foto %}
+            <img class="avatar avatar-pequeno" src="{{ url_for('static', filename=publicacion.autor_foto) }}" alt="Foto de {{ publicacion.autor }}">
+        {% else %}
+            <span class="avatar avatar-pequeno avatar-letra">{{ publicacion.autor[:1]|upper }}</span>
+        {% endif %}
+        <p class="meta">Publicado por {{ publicacion.autor }} · {{ publicacion.fecha_creacion }}</p>
+    </div>
+    {% if publicacion.fecha_modificacion %}
+        <p class="meta">Última modificación: {{ publicacion.fecha_modificacion }}</p>
+    {% endif %}
+    {% if publicacion.imagen %}
+        <img class="imagen-publicacion imagen-detalle" src="{{ url_for('static', filename=publicacion.imagen) }}" alt="Imagen de {{ publicacion.titulo }}">
+    {% endif %}
+    <div class="texto-publicacion">{{ publicacion.contenido }}</div>
+
+    <div class="acciones-like">
+        {% if publicacion.usuario_id != session.get('usuario_id') %}
+            <form method="POST" action="{{ url_for('cambiar_like', publicacion_id=publicacion.id) }}">
+                <input type="hidden" name="volver_a" value="detalle">
+                {% if publicacion.usuario_dio_like %}
+                    <button type="submit" class="boton boton-like boton-like-activo">♥ Te gusta</button>
+                {% else %}
+                    <button type="submit" class="boton boton-like">♡ Me gusta</button>
+                {% endif %}
+            </form>
+        {% else %}
+            <span class="meta">No puedes dar me gusta a tu propia publicación.</span>
+        {% endif %}
+        <span class="meta">{{ publicacion.numero_likes }} me gusta</span>
+    </div>
+
+    {% if archivos %}
+        <div class="archivos-adjuntos">
+            <h3>Archivos adjuntos</h3>
+            <ul class="lista-archivos">
+                {% for archivo in archivos %}
+                    <li>
+                        <span>📎 {{ archivo.nombre_original }}</span>
+                        <a class="boton boton-secundario" href="{{ url_for('descargar_archivo_publicacion', archivo_id=archivo.id) }}">Descargar</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if session.get('usuario_id') == publicacion.usuario_id %}
+        <div class="botones-ficha">
+            <a class="boton" href="{{ url_for('editar_publicacion', publicacion_id=publicacion.id) }}">Editar publicación</a>
+            <form method="POST" action="{{ url_for('preparar_eliminar_publicacion', publicacion_id=publicacion.id) }}" onsubmit="return confirm('Primera confirmación: ¿quieres continuar con el borrado?');">
+                <button type="submit" class="boton boton-eliminar">Eliminar publicación</button>
+            </form>
+        </div>
+    {% endif %}
+</article>
+
+<section class="seccion-comentarios">
+    <h2>Comentarios ({{ comentarios|length }})</h2>
+    {% if comentarios %}
+        {% for comentario in comentarios %}
+            <article class="comentario">
+                <div class="autor-publicacion">
+                    {% if comentario.autor_foto %}
+                        <img class="avatar avatar-pequeno" src="{{ url_for('static', filename=comentario.autor_foto) }}" alt="Foto de {{ comentario.autor }}">
+                    {% else %}
+                        <span class="avatar avatar-pequeno avatar-letra">{{ comentario.autor[:1]|upper }}</span>
+                    {% endif %}
+                    <p class="meta"><b>{{ comentario.autor }}</b> · {{ comentario.fecha_creacion }}</p>
+                </div>
+                <p>{{ comentario.contenido }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>Todavía no hay comentarios. ¡Sé el primero en participar!</p>
+    {% endif %}
+
+    <h3>Añadir comentario</h3>
+    <form method="POST" action="{{ url_for('anadir_comentario', publicacion_id=publicacion.id) }}" class="formulario formulario-ancho">
+        <div class="campo">
+            <label for="contenido">Tu comentario</label>
+            <textarea id="contenido" name="contenido" rows="4" minlength="2" maxlength="1000" required></textarea>
+        </div>
+        <button type="submit" class="boton">Enviar comentario</button>
+    </form>
+</section>
+
+<a class="boton boton-secundario" href="{{ url_for('inicio') }}">Volver al foro</a>
+{% endblock %}

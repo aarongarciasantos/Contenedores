@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Error del servidor{% endblock %}
+{% block contenido %}
+<h2>Ha ocurrido un problema</h2>
+<p>{{ mensaje|default('No se ha podido completar la operación.') }}</p>
+{% if session.get('usuario_id') %}
+    <a class="boton" href="{{ url_for('inicio') }}">Volver al foro</a>
+{% else %}
+    <a class="boton" href="{{ url_for('login') }}">Volver</a>
+{% endif %}
+{% endblock %}
