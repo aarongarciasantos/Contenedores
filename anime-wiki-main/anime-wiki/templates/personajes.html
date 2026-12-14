@@ -6,6 +6,7 @@
     <div class="lista">
     {% for personaje in personajes %}
         <article class="tarjeta">
+            {% if personaje.imagen %}<img class="imagen-personaje" src="{{ url_for('static', filename=personaje.imagen) }}" alt="{{ personaje.nombre }}">{% endif %}
             <h3>{{ personaje.nombre }}</h3>
             <p><b>Anime:</b> {{ personaje.anime }}</p>
             <p>{{ personaje.descripcion }}</p>

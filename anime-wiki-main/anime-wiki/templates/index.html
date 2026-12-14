@@ -1,60 +1,73 @@
-
 {% extends "base.html" %}
-
-{% block titulo %}Inicio{% endblock %}
-
+{% block titulo %}Foro - Wiki Anime{% endblock %}
 {% block contenido %}
+<h2>Foro de anime</h2>
+<p>Comparte opiniones, recomendaciones y teorías sobre tus series y personajes favoritos.</p>
 
-<h1>Wiki Anime</h1>
-
-<p>Bienvenido</p>
-
-<h2>Personajes de Studio Trigger</h2>
-
-<div class="lista">
-    {% for personaje in trigger %}
-
-        <div class="tarjeta">
-
-            <h3>{{ personaje.nombre }}</h3>
-
-            <p>Anime: {{ personaje.anime }}</p>
-
-            <p>{{ personaje.descripcion }}</p>
-
-            <p>Habilidades: {{ personaje.habilidades }}</p>
-
-            <form method="POST" action="{{ url_for('anadir_catalogo', grupo='trigger', slug=personaje.slug) }}">
-                <button type="submit">Añadir personaje</button>
-            </form>
-
-        </div>
-
-    {% endfor %}
+<div class="acciones-superiores">
+    <a class="boton" href="{{ url_for('nueva_publicacion') }}">Crear publicación</a>
 </div>
 
-<h2>Personajes de Dai-Gurren</h2>
+<form action="{{ url_for('inicio') }}" method="GET" class="filtros">
+    <div class="campo-filtro">
+        <label for="q">Buscar en el foro</label>
+        <input id="q" type="text" name="q" value="{{ consulta }}" placeholder="Título, texto o autor">
+    </div>
+    <div class="campo-filtro">
+        <label for="categoria">Filtrar por categoría</label>
+        <select id="categoria" name="categoria">
+            <option value="">Todas las categorías</option>
+            {% for opcion in categorias %}
+                <option value="{{ opcion }}" {% if categoria == opcion %}selected{% endif %}>{{ opcion }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="boton">Filtrar</button>
+    <a class="boton boton-secundario" href="{{ url_for('inicio') }}">Limpiar</a>
+</form>
 
-<div class="lista">
-    {% for personaje in dai_gurren %}
-
-        <div class="tarjeta">
-
-            <h3>{{ personaje.nombre }}</h3>
-
-            <p>Anime: {{ personaje.anime }}</p>
-
-            <p>{{ personaje.descripcion }}</p>
-
-            <p>Habilidades: {{ personaje.habilidades }}</p>
-
-            <form method="POST" action="{{ url_for('anadir_catalogo', grupo='dai-gurren', slug=personaje.slug) }}">
-                <button type="submit">Añadir personaje</button>
-            </form>
-
-        </div>
-
-    {% endfor %}
-</div>
-
+<h3>Publicaciones recientes</h3>
+{% if publicaciones %}
+    <div class="lista">
+        {% for publicacion in publicaciones %}
+            <article class="tarjeta tarjeta-publicacion">
+                <span class="etiqueta">{{ publicacion.categoria }}</span>
+                <h3>{{ publicacion.titulo }}</h3>
+                <div class="autor-publicacion">
+                    {% if publicacion.autor_foto %}
+                        <img class="avatar avatar-pequeno" src="{{ url_for('static', filename=publicacion.autor_foto) }}" alt="Foto de {{ publicacion.autor }}">
+                    {% else %}
+                        <span class="avatar avatar-pequeno avatar-letra">{{ publicacion.autor[:1]|upper }}</span>
+                    {% endif %}
+                    <p class="meta">Por {{ publicacion.autor }} · {{ publicacion.fecha_creacion }}</p>
+                </div>
+                {% if publicacion.imagen %}
+                    <img class="imagen-publicacion" src="{{ url_for('static', filename=publicacion.imagen) }}" alt="Imagen de {{ publicacion.titulo }}">
+                {% endif %}
+                <p>{{ publicacion.contenido[:220] }}{% if publicacion.contenido|length > 220 %}...{% endif %}</p>
+                {% if publicacion.numero_archivos %}
+                    <p class="meta"> <span class="icono-adjunto">📎</span> {{ publicacion.numero_archivos }} archivo(s) adjunto(s)</p>
+                {% endif %}
+                <div class="acciones-like">
+                    {% if publicacion.usuario_id != session.get('usuario_id') %}
+                        <form method="POST" action="{{ url_for('cambiar_like', publicacion_id=publicacion.id) }}">
+                            <input type="hidden" name="volver_a" value="inicio">
+                            {% if publicacion.usuario_dio_like %}
+                                <button type="submit" class="boton boton-like boton-like-activo">♥ Te gusta</button>
+                            {% else %}
+                                <button type="submit" class="boton boton-like">♡ Me gusta</button>
+                            {% endif %}
+                        </form>
+                    {% else %}
+                        <span class="meta">No puedes dar me gusta a tu propia publicación.</span>
+                    {% endif %}
+                    <span class="meta">{{ publicacion.numero_likes }} me gusta</span>
+                </div>
+                <a class="boton" href="{{ url_for('detalle_publicacion', publicacion_id=publicacion.id) }}">Leer publicación y comentarios</a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No hay publicaciones que coincidan con la búsqueda. ¡Puedes crear la primera!</p>
+{% endif %}
 {% endblock %}

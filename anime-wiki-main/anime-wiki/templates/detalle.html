@@ -1,22 +1,19 @@
 {% extends "base.html" %}
-{% block titulo %}{{ personaje.nombre }}{% endblock %}
+{% block titulo %}Ficha de {{ personaje.nombre }}{% endblock %}
 {% block contenido %}
-
-<h2>{{ personaje.nombre }}</h2>
-
-<p><b>Anime:</b> {{ personaje.anime }}</p>
-<p><b>Descripción:</b> {{ personaje.descripcion }}</p>
-<p><b>Habilidades:</b> {{ personaje.habilidades }}</p>
-
-<div class="botones-ficha">
-    <a class="boton" href="{{ url_for('editar_personaje', personaje_id=personaje.id) }}">
-        Editar
-    </a>
-    <form method="POST" action="{{ url_for('eliminar_personaje', personaje_id=personaje.id) }}">
-        <button type="submit" class="boton boton-eliminar">Eliminar</button>
-    </form>
-    <a class="boton" href="{{ url_for('lista_personajes') }}">
-        Volver a mi colección
-    </a>
-</div>
+<section class="tarjeta ficha-personaje">
+    <h2>{{ personaje.nombre }}</h2>
+    {% if personaje.imagen %}
+        <img class="imagen-detalle" src="{{ url_for('static', filename=personaje.imagen) }}" alt="Imagen de {{ personaje.nombre }}">
+    {% endif %}
+    <p><b>Anime:</b> {{ personaje.anime }}</p>
+    <p><b>Descripción:</b></p>
+    <p>{{ personaje.descripcion }}</p>
+    <p><b>Habilidades:</b></p>
+    <p>{{ personaje.habilidades }}</p>
+    <div class="botones-formulario">
+        <a class="boton" href="{{ url_for('editar_personaje', personaje_id=personaje.id) }}">Editar personaje</a>
+        <a class="boton boton-secundario" href="{{ url_for('lista_personajes') }}">Volver a mi colección</a>
+    </div>
+</section>
 {% endblock %}

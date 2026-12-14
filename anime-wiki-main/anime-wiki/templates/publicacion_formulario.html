@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+{% block contenido %}
+<h2>{{ titulo_pagina }}</h2>
+<form method="POST" enctype="multipart/form-data" class="formulario formulario-ancho">
+    <div class="campo">
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" name="titulo" value="{{ publicacion.get('titulo', '') }}" minlength="5" maxlength="100" required>
+    </div>
+    <div class="campo">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+            {% for opcion in categorias %}
+                <option value="{{ opcion }}" {% if publicacion.get('categoria', 'General') == opcion %}selected{% endif %}>{{ opcion }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="campo">
+        <label for="contenido">Texto de la publicación</label>
+        <textarea id="contenido" name="contenido" rows="9" minlength="10" maxlength="5000" required>{{ publicacion.get('contenido', '') }}</textarea>
+    </div>
+    <div class="campo">
+        <label for="imagen">Imagen para mostrar en la publicación (opcional)</label>
+        <input id="imagen" type="file" name="imagen" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+        <p class="ayuda">Formatos: PNG, JPG, JPEG, GIF y WEBP.</p>
+        {% if publicacion.get('imagen') %}
+            <img class="imagen-publicacion imagen-formulario" src="{{ url_for('static', filename=publicacion.get('imagen')) }}" alt="Imagen actual de la publicación">
+            <label class="opcion-checkbox"><input type="checkbox" name="quitar_imagen" value="si"> Quitar la imagen actual</label>
+        {% endif %}
+    </div>
+
+    <div class="campo">
+        <label for="archivos">Adjuntar archivos (opcional, puedes seleccionar varios)</label>
+        <input id="archivos" type="file" name="archivos" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar">
+        <p class="ayuda">Puedes adjuntar documentos, imágenes o archivos ZIP. No hay un límite de cantidad o tamaño configurado por la aplicación.</p>
+    </div>
+
+    {% if archivos %}
+        <div class="campo">
+            <label>Archivos que ya están adjuntos</label>
+            <ul class="lista-archivos">
+                {% for archivo in archivos %}
+                    <li>
+                        <a href="{{ url_for('descargar_archivo_publicacion', archivo_id=archivo.id) }}">{{ archivo.nombre_original }}</a>
+                        <label class="opcion-checkbox"><input type="checkbox" name="quitar_archivos" value="{{ archivo.id }}"> Quitar este archivo</label>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="botones-formulario">
+        <button type="submit" class="boton">Guardar</button>
+        <a class="boton boton-secundario" href="{{ url_for('inicio') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

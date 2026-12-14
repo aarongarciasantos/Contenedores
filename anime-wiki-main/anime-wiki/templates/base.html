@@ -1,37 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}Wiki Anime{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=5) }}">
 </head>
-
 <body>
-
     <header>
         <h1>Wiki Anime</h1>
-
-        <nav>
-            <a href="/">Inicio</a>
-            <a href="/personajes">Mis personajes</a>
-            <a href="/personajes/nuevo">Añadir personaje</a>
-        </nav>
-
-        <form action="/buscar" method="GET">
-            <input type="text" name="q" placeholder="Buscar personaje">
-            <button type="submit">Buscar</button>
-        </form>
-
+        {% if session.get('usuario_id') %}
+            <nav>
+                <a href="{{ url_for('inicio') }}">Foro</a>
+                <a href="{{ url_for('catalogo') }}">Catálogo</a>
+                <a href="{{ url_for('lista_personajes') }}">Mi colección</a>
+                <a href="{{ url_for('nuevo_personaje') }}">Añadir personaje</a>
+                <a href="{{ url_for('perfil') }}">Mi perfil</a>
+            </nav>
+            <div class="cabecera-secundaria">
+                {% if request.endpoint != 'buscar' %}
+                    <form action="{{ url_for('buscar') }}" method="GET" class="buscador-cabecera">
+                        <input type="text" name="q" placeholder="Buscar personaje">
+                        <button type="submit">Buscar</button>
+                    </form>
+                {% endif %}
+                <div class="usuario-cabecera">
+                    {% if session.get('foto_perfil') %}
+                        <img class="avatar avatar-cabecera" src="{{ url_for('static', filename=session.get('foto_perfil')) }}" alt="Foto de perfil">
+                    {% else %}
+                        <span class="avatar avatar-cabecera avatar-letra">{{ session.get('nombre_usuario', 'U')[:1]|upper }}</span>
+                    {% endif %}
+                    <span>Conectado como <b>{{ session.get('nombre_usuario') }}</b></span>
+                </div>
+                <form action="{{ url_for('logout') }}" method="POST" class="form-logout">
+                    <button type="submit" class="boton boton-secundario">Cerrar sesión</button>
+                </form>
+            </div>
+        {% else %}
+            <nav>
+                <a href="{{ url_for('login') }}">Iniciar sesión</a>
+                <a href="{{ url_for('registro') }}">Crear cuenta</a>
+            </nav>
+        {% endif %}
     </header>
 
     <main>
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <div class="mensajes">
+                    {% for categoria, mensaje in mensajes %}
+                        <p class="mensaje {{ categoria }}">{{ mensaje }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
-        {% block contenido %}
-        {% endblock %}
-
+        {% block contenido %}{% endblock %}
     </main>
-
 </body>
 </html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar eliminación{% endblock %}
+{% block contenido %}
+<section class="confirmar-eliminacion">
+    <h2>Segunda confirmación</h2>
+    <p>Vas a eliminar este {{ tipo }}:</p>
+    <p><b>{{ nombre }}</b></p>
+    <p>Esta acción no se puede deshacer. Para confirmar, escribe la palabra <b>ELIMINAR</b> en el campo.</p>
+    <form method="POST" action="{{ url_confirmar }}" class="formulario formulario-ancho">
+        <div class="campo">
+            <label for="confirmacion">Escribe ELIMINAR</label>
+            <input id="confirmacion" type="text" name="confirmacion" autocomplete="off" required>
+        </div>
+        <div class="botones-formulario">
+            <button type="submit" class="boton boton-eliminar">Eliminar definitivamente</button>
+        </div>
+    </form>
+    <form method="POST" action="{{ url_cancelar }}">
+        <button type="submit" class="boton boton-secundario">Cancelar</button>
+    </form>
+</section>
+{% endblock %}
