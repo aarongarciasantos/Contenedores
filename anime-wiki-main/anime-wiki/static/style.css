@@ -78,20 +78,31 @@ h2 {
 }
 
 .lista {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 20px;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: start;
 }
 
 .tarjeta {
-    width: 250px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 15px;
-    margin-bottom: 15px;
+    margin: 0 0 15px 0;
     background-color: rgba(35, 35, 35, 0.95);
     border: 2px solid #e65c00;
     border-radius: 10px;
     box-sizing: border-box;
+    overflow: hidden;
+}
+
+.tarjeta img {
+    display: block;
+    max-width: 100%;
 }
 
 .tarjeta h3 {
@@ -207,8 +218,8 @@ a:hover {
     }
 
     .lista {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
+        max-width: 420px;
     }
 
     .tarjeta {
@@ -218,5 +229,410 @@ a:hover {
     nav a {
         display: inline-block;
         margin: 5px;
+    }
+}
+
+/* Estilos añadidos para el foro y las cuentas de usuario */
+
+select,
+textarea {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+select {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    max-width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.cabecera-secundaria {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cabecera-secundaria form {
+    margin: 0;
+}
+
+.buscador-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.form-logout {
+    display: inline-block;
+}
+
+.boton-secundario {
+    background-color: #555;
+}
+
+.boton-secundario:hover {
+    background-color: #777;
+}
+
+.mensajes {
+    margin: 0 0 20px 0;
+}
+
+.mensaje {
+    padding: 12px 15px;
+    border-radius: 6px;
+    background-color: rgba(70, 70, 70, 0.95);
+    border-left: 5px solid #e65c00;
+}
+
+.mensaje.error {
+    border-left-color: #d32f2f;
+    background-color: rgba(100, 25, 25, 0.95);
+}
+
+.mensaje.success {
+    border-left-color: #42a85a;
+    background-color: rgba(25, 85, 45, 0.95);
+}
+
+.formulario-ancho {
+    max-width: 750px;
+}
+
+.formulario select,
+.formulario input,
+.formulario textarea {
+    max-width: 100%;
+}
+
+.acciones-superiores {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin: 20px 0 25px 0;
+    padding: 15px;
+    background-color: rgba(35, 35, 35, 0.95);
+    border-radius: 8px;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+    min-width: 190px;
+}
+
+.tarjeta-publicacion {
+    width: min(100%, 420px);
+}
+
+.meta {
+    color: #d0d0d0;
+    font-size: 13px;
+}
+
+.publicacion-completa,
+.seccion-comentarios {
+    margin-bottom: 30px;
+}
+
+.texto-publicacion {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.comentario {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background-color: rgba(35, 35, 35, 0.95);
+    border-left: 3px solid #e65c00;
+    border-radius: 6px;
+}
+
+.comentario p:last-child {
+    white-space: pre-wrap;
+}
+
+.perfil-datos {
+    width: min(100%, 500px);
+}
+
+.perfil-datos p {
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .cabecera-secundaria {
+        flex-direction: column;
+    }
+
+    .buscador-cabecera {
+        justify-content: center;
+    }
+
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .campo-filtro input,
+    .campo-filtro select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Imágenes del catálogo y de las publicaciones */
+.tarjeta img.imagen-personaje {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 210px !important;
+    max-height: 210px;
+    object-fit: contain;
+    object-position: center;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 7px;
+    margin: 0 0 12px 0;
+    box-sizing: border-box;
+}
+
+.imagen-publicacion {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.imagen-detalle {
+    max-height: 450px;
+}
+
+.imagen-formulario {
+    margin-top: 10px;
+}
+
+.ayuda {
+    color: #dddddd;
+    font-size: 13px;
+}
+
+.opcion-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.opcion-checkbox input {
+    width: auto !important;
+}
+
+.confirmar-eliminacion {
+    max-width: 650px;
+    padding: 18px;
+    background-color: rgba(35, 35, 35, 0.95);
+    border: 2px solid #a32222;
+    border-radius: 8px;
+}
+
+/* Fotos de perfil y archivos adjuntos */
+.usuario-cabecera,
+.autor-publicacion,
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.usuario-cabecera {
+    flex-wrap: wrap;
+}
+
+.avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid #e65c00;
+    background: #333;
+    color: #fff;
+    font-weight: bold;
+    object-fit: cover;
+}
+
+.avatar-cabecera {
+    width: 38px;
+    height: 38px;
+}
+
+.avatar-pequeno {
+    width: 38px;
+    height: 38px;
+}
+
+.avatar-grande {
+    width: 110px;
+    height: 110px;
+    font-size: 34px;
+}
+
+.avatar-letra {
+    text-decoration: none;
+}
+
+.autor-publicacion .meta {
+    margin: 0;
+}
+
+.perfil-cabecera {
+    align-items: center;
+    gap: 18px;
+}
+
+.perfil-cabecera h3 {
+    margin-top: 0;
+}
+
+.lista-archivos {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+
+.lista-archivos li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(25, 25, 25, 0.9);
+    border: 1px solid rgba(230, 92, 0, 0.6);
+    border-radius: 6px;
+}
+
+.lista-archivos li a {
+    overflow-wrap: anywhere;
+}
+
+.archivos-adjuntos {
+    margin: 20px 0;
+    padding: 14px;
+    background: rgba(35, 35, 35, 0.9);
+    border-radius: 8px;
+}
+
+.icono-adjunto {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .perfil-cabecera {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .usuario-cabecera {
+        justify-content: center;
+    }
+}
+
+
+/* Botones de me gusta del foro */
+.acciones-like {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.acciones-like form {
+    margin: 0;
+}
+
+.boton-like {
+    background: #5c2634;
+    border: 1px solid #a34a5d;
+}
+
+.boton-like:hover,
+.boton-like-activo {
+    background: #b52e4b;
+}
+
+
+/* Distribución del perfil: hilos propios a la izquierda y favoritos a la derecha */
+.perfil-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin: 18px 0 30px;
+}
+
+.perfil-columna {
+    min-width: 0;
+}
+
+.perfil-columna > h3 {
+    margin-top: 0;
+}
+
+.perfil-columna .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.perfil-columna .tarjeta-publicacion {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ficha-personaje {
+    width: min(100%, 760px);
+    box-sizing: border-box;
+}
+
+.ficha-personaje .imagen-detalle {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 16px auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .perfil-columnas {
+        grid-template-columns: 1fr;
     }
 }
