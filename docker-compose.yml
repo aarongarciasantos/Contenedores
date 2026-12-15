@@ -1,0 +1,18 @@
+version: '3.1'
+services:
+  app:
+    container_name: anime_wiki
+    image: docker.io/aaro2505/anime-wiki:latest
+    restart: always
+    environment:
+      SECRET_KEY: cambiar-en-produccion
+    ports:
+      - 8000:5000
+    volumes:
+      # Base de datos SQLite y archivos adjuntos del foro
+      - wiki_instance:/app/instance
+      # Imágenes subidas por los usuarios
+      - wiki_uploads:/app/static/uploads
+volumes:
+  wiki_instance:
+  wiki_uploads:
